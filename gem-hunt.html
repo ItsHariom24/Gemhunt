@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gem Hunt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form>
+  <h1>Gem Hunt</h1>
+  <p>Find all 3 gems. Avoid the 2 bombs.</p>
+
+  <div class="board">
+    <label class="tile"><input type="checkbox" aria-label="Tile 1"><span>🍃</span></label>
+    <label class="tile"><input type="checkbox" id="g1" aria-label="Tile 2"><span>💎</span></label>
+    <label class="tile"><input type="checkbox" aria-label="Tile 3"><span>🍃</span></label>
+    <label class="tile"><input type="checkbox" class="bomb" aria-label="Tile 4"><span>💣</span></label>
+    <label class="tile"><input type="checkbox" aria-label="Tile 5"><span>🍃</span></label>
+    <label class="tile"><input type="checkbox" id="g2" aria-label="Tile 6"><span>💎</span></label>
+    <label class="tile"><input type="checkbox" id="g3" aria-label="Tile 7"><span>💎</span></label>
+    <label class="tile"><input type="checkbox" aria-label="Tile 8"><span>🍃</span></label>
+    <label class="tile"><input type="checkbox" class="bomb" aria-label="Tile 9"><span>💣</span></label>
+  </div>
+
+  <p class="msg win" role="status">You found all the gems. You win! 🎉</p>
+  <p class="msg lose" role="status">Boom! You hit a bomb. Game over.</p>
+  <button type="reset">Play again</button>
+</form>
+</body>
+</html>

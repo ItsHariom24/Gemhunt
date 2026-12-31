@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+       background: #173f3a; color: #fff8e7; font-family: "Trebuchet MS", sans-serif; text-align: center; }
+form { width: min(92vw, 360px); padding: 20px 0; }
+h1 { font-size: 2.6rem; margin: 0 0 4px; }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+.tile { position: relative; aspect-ratio: 1; display: grid; place-items: center;
+        background: #e0a84e; border-radius: 12px; border-bottom: 6px solid #a8742a;
+        font-size: 2.5rem; cursor: pointer; }
+input { position: absolute; opacity: 0; }
+.tile span { visibility: hidden; }
+.tile:has(:focus-visible) { outline: 3px solid #fff; }
+.tile:has(:checked) { background: #fff8e7; border-bottom-width: 0; cursor: default; }
+.tile:has(:checked) span { visibility: visible; }
+.msg { display: none; font-size: 1.3rem; font-weight: bold; }
+button { font: inherit; padding: 10px 24px; border: 0; border-radius: 8px;
+         background: #fff8e7; color: #173f3a; cursor: pointer; }
+
+/* Win: all three gems opened */
+form:has(#g1:checked):has(#g2:checked):has(#g3:checked) .win { display: block; }
+/* Lose: any bomb opened */
+form:has(.bomb:checked) .lose { display: block; }
+/* Stop clicks once the game is over */
+form:has(.bomb:checked) .board,
+form:has(#g1:checked):has(#g2:checked):has(#g3:checked) .board { pointer-events: none; }
